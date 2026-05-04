@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sequence Alignment</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <main class="page-shell">
+        <section class="alignment-panel">
+            <div class="panel-heading">
+                <p class="eyebrow">Dynamic Programming Lab</p>
+                <h1>Sequence Alignment</h1>
+            </div>
+
+            {% if error_message %}
+                <div class="alert" role="alert">{{ error_message }}</div>
+            {% endif %}
+
+            <form class="alignment-form" action="{{ url_for('align_sequences') }}" method="post">
+                <label>
+                    Sequence 1
+                    <textarea name="sequence_1" rows="4" required>{{ form_values.sequence_1 if form_values else "GATTACA" }}</textarea>
+                </label>
+
+                <label>
+                    Sequence 2
+                    <textarea name="sequence_2" rows="4" required>{{ form_values.sequence_2 if form_values else "GCATGCU" }}</textarea>
+                </label>
+
+                <div class="score-controls">
+                    <label>
+                        Match
+                        <input type="number" name="match_score" value="{{ form_values.match_score if form_values else 1 }}" required>
+                    </label>
+                    <label>
+                        Mismatch
+                        <input type="number" name="mismatch_penalty" value="{{ form_values.mismatch_penalty if form_values else -1 }}" required>
+                    </label>
+                    <label>
+                        Gap
+                        <input type="number" name="gap_penalty" value="{{ form_values.gap_penalty if form_values else -2 }}" required>
+                    </label>
+                </div>
+
+                <label>
+                    Algorithm
+                    <select name="algorithm" required>
+                        <option value="global" {% if not form_values or form_values.algorithm == "global" %}selected{% endif %}>
+                            Global Alignment (Needleman-Wunsch)
+                        </option>
+                        <option value="local" {% if form_values and form_values.algorithm == "local" %}selected{% endif %}>
+                            Local Alignment (Smith-Waterman)
+                        </option>
+                    </select>
+                </label>
+
+                <button type="submit">Run Alignment</button>
+            </form>
+        </section>
+        <footer class="site-footer">Created by Michael Ebube 2026</footer>
+    </main>
+</body>
+</html>

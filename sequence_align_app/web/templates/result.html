@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Alignment Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <main class="result-shell">
+        <header class="result-header">
+            <div>
+                <p class="eyebrow">{{ algorithm_label }}</p>
+                <h1>Alignment Result</h1>
+            </div>
+            <a class="secondary-action" href="{{ url_for('index') }}">New Alignment</a>
+        </header>
+
+        <section class="summary-grid">
+            <article class="summary-card">
+                <span>Alignment score</span>
+                <strong>{{ result.alignment_score }}</strong>
+            </article>
+            <article class="summary-card">
+                <span>Scoring</span>
+                <strong>Match {{ scores.match }}, Mismatch {{ scores.mismatch }}, Gap {{ scores.gap }}</strong>
+            </article>
+        </section>
+
+        <section class="alignment-output">
+            <h2>Aligned Sequences</h2>
+            <div class="sequence-lines">
+                <code>{{ result.aligned_seq_1 }}</code>
+                <code>{{ result.aligned_seq_2 }}</code>
+            </div>
+        </section>
+
+        <section class="matrix-section">
+            <h2>Score Matrix</h2>
+            <div class="matrix-wrap">
+                <table class="score-matrix" aria-label="Dynamic programming score matrix">
+                    <thead>
+                        <tr>
+                            <th></th>
+                            {% for symbol in column_symbols %}
+                                <th>{{ symbol }}</th>
+                            {% endfor %}
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for row in score_grid %}
+                            {% set row_index = loop.index0 %}
+                            <tr>
+                                <th>{{ row_symbols[row_index] }}</th>
+                                {% for cell in row %}
+                                    <td class="{% if cell.is_path %}path-cell {% endif %}{% if cell.pointer %}move-{{ cell.pointer }}{% endif %}">
+                                        <span class="score-value">{{ cell.score }}</span>
+                                        {% if cell.pointer %}
+                                            <span class="pointer-label">{{ cell.pointer }}</span>
+                                        {% endif %}
+                                    </td>
+                                {% endfor %}
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        <footer class="site-footer">Created by Michael Ebube 2026</footer>
+    </main>
+</body>
+</html>
